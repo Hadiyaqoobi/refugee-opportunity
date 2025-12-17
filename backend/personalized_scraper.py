@@ -30,7 +30,7 @@ def is_keyword_match(text):
 
 def scrape_website(url):
     try:
-        print(f"🔍 Scraping {url}...")
+        print(f"[SEARCH] Scraping {url}...")
         res = requests.get(url, timeout=10)
         soup = BeautifulSoup(res.content, "html.parser")
         links = soup.find_all("a")
@@ -44,11 +44,11 @@ def scrape_website(url):
                     results.append((text, full_link))
         return results
     except Exception as e:
-        print(f"❌ Failed to access {url}: {e}")
+        print(f"[ERROR] Failed to access {url}: {e}")
         return []
 
 def scrape_duckduckgo(query):
-    print(f"🔍 DuckDuckGo: {query}")
+    print(f"[SEARCH] DuckDuckGo: {query}")
     url = f"https://html.duckduckgo.com/html/?q={query}"
     results = []
     try:
@@ -61,11 +61,11 @@ def scrape_duckduckgo(query):
             if is_keyword_match(title + " " + href):
                 results.append((title, href))
     except Exception as e:
-        print(f"❌ DuckDuckGo error: {e}")
+        print(f"[ERROR] DuckDuckGo error: {e}")
     return results
 
 def scrape_bing(query):
-    print(f"🔍 Bing: {query}")
+    print(f"[SEARCH] Bing: {query}")
     url = f"https://www.bing.com/search?q={query}"
     results = []
     try:
@@ -78,7 +78,7 @@ def scrape_bing(query):
             if is_keyword_match(title + " " + href):
                 results.append((title, href))
     except Exception as e:
-        print(f"❌ Bing error: {e}")
+        print(f"[ERROR] Bing error: {e}")
     return results
 
 def format_email(user_name, categorized_results):
@@ -93,7 +93,7 @@ def format_email(user_name, categorized_results):
             lines.append(f"- {title}\n  {url}")
         lines.append("")
 
-    lines.append("Stay hopeful — we'll keep searching for you!")
+    lines.append("We will continue to search for relevant opportunities.")
     return "\n".join(lines)
 
 def send_email(to_email, subject, body):
@@ -109,12 +109,12 @@ def send_email(to_email, subject, body):
         with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
             smtp.login(from_email, password)
             smtp.send_message(msg)
-            print(f"✅ Opportunity email sent to {to_email}")
+            print(f"[OK] Opportunity email sent to {to_email}")
     except Exception as e:
-        print(f"❌ Email error: {e}")
+        print(f"[ERROR] Email error: {e}")
 
 def run_scraper_for_user(user):
-    print(f"🚀 Running scraper for {user['first_name']} ({user['email']})")
+    print(f"Running scraper for {user['first_name']} ({user['email']})")
     categorized_results = {}
 
     for site in WEBSITES:

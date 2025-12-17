@@ -57,16 +57,16 @@ optimize() {
     
     # Vacuum to reclaim space
     sqlite3 ${DB_PATH} "VACUUM;"
-    log "✅ VACUUM complete"
+    log "[OK] VACUUM complete"
     
     # Analyze for query optimization
     sqlite3 ${DB_PATH} "ANALYZE;"
-    log "✅ ANALYZE complete"
+    log "[OK] ANALYZE complete"
     
     # Integrity check
     INTEGRITY=$(sqlite3 ${DB_PATH} "PRAGMA integrity_check;")
     if [ "$INTEGRITY" == "ok" ]; then
-        log "${GREEN}✅ Integrity check passed${NC}"
+        log "${GREEN}[OK] Integrity check passed${NC}"
     else
         log "${YELLOW}⚠️ Integrity issues: ${INTEGRITY}${NC}"
     fi

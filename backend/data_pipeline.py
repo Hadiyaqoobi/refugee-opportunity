@@ -144,18 +144,18 @@ class DataTransformer:
     def opportunity_to_email_format(opportunity: Dict[str, Any]) -> str:
         """Format opportunity for email."""
         lines = [
-            f"📌 {opportunity.get('title', 'Untitled')}",
-            f"   🔗 {opportunity.get('url', '')}",
+            f"* {opportunity.get('title', 'Untitled')}",
+            f"   Link: {opportunity.get('url', '')}",
         ]
         
         if opportunity.get('category'):
-            lines.append(f"   📂 Category: {opportunity['category'].title()}")
+            lines.append(f"   Category: Category: {opportunity['category'].title()}")
         
         if opportunity.get('location'):
-            lines.append(f"   📍 Location: {opportunity['location']}")
+            lines.append(f"   Location: Location: {opportunity['location']}")
         
         if opportunity.get('deadline'):
-            lines.append(f"   ⏰ Deadline: {opportunity['deadline']}")
+            lines.append(f"   Deadline: Deadline: {opportunity['deadline']}")
         
         return '\n'.join(lines)
     
@@ -173,7 +173,7 @@ class DataTransformer:
             writer.writeheader()
             writer.writerows(opportunities)
         
-        print(f"✅ Exported {len(opportunities)} opportunities to {filepath}")
+        print(f"[OK] Exported {len(opportunities)} opportunities to {filepath}")
     
     @staticmethod
     def opportunities_from_csv(filepath: str) -> List[Dict[str, Any]]:
@@ -185,7 +185,7 @@ class DataTransformer:
             for row in reader:
                 opportunities.append(dict(row))
         
-        print(f"✅ Imported {len(opportunities)} opportunities from {filepath}")
+        print(f"[OK] Imported {len(opportunities)} opportunities from {filepath}")
         return opportunities
     
     @staticmethod
@@ -194,7 +194,7 @@ class DataTransformer:
         with open(filepath, 'w', encoding='utf-8') as f:
             json.dump(opportunities, f, indent=2, default=str)
         
-        print(f"✅ Exported {len(opportunities)} opportunities to {filepath}")
+        print(f"[OK] Exported {len(opportunities)} opportunities to {filepath}")
     
     @staticmethod
     def opportunities_from_json(filepath: str) -> List[Dict[str, Any]]:
@@ -202,7 +202,7 @@ class DataTransformer:
         with open(filepath, 'r', encoding='utf-8') as f:
             opportunities = json.load(f)
         
-        print(f"✅ Imported {len(opportunities)} opportunities from {filepath}")
+        print(f"[OK] Imported {len(opportunities)} opportunities from {filepath}")
         return opportunities
     
     @staticmethod
@@ -219,7 +219,7 @@ class DataTransformer:
             writer.writeheader()
             writer.writerows(users)
         
-        print(f"✅ Exported {len(users)} users to {filepath}")
+        print(f"[OK] Exported {len(users)} users to {filepath}")
 
 
 # ============================================
@@ -368,10 +368,10 @@ class ETLPipeline:
         run_id = start_scraper_run()
         
         try:
-            print(f"🚀 Starting ETL pipeline for {source_file}")
+            print(f"Starting ETL pipeline for {source_file}")
             
             # Extract
-            print("📥 Extracting data...")
+            print("[EXTRACT] Extracting data...")
             if source_type == 'json':
                 raw_data = self.extract_from_json(source_file)
             else:
@@ -381,13 +381,13 @@ class ETLPipeline:
             print(f"   Extracted {extracted_count} records")
             
             # Transform
-            print("🔄 Transforming data...")
+            print("[TRANSFORM] Transforming data...")
             transformed = self.transform(raw_data)
             transformed_count = len(transformed)
             print(f"   Valid records: {transformed_count}/{extracted_count}")
             
             # Load
-            print("📤 Loading to database...")
+            print("[LOAD] Loading to database...")
             load_stats = self.load(transformed)
             print(f"   Saved: {load_stats['saved']}, Skipped: {load_stats['skipped']}")
             
@@ -409,12 +409,12 @@ class ETLPipeline:
                 'status': 'completed'
             }
             
-            print(f"✅ ETL pipeline completed successfully")
+            print(f"[OK] ETL pipeline completed successfully")
             return result
             
         except Exception as e:
             complete_scraper_run(run_id, 0, 0, 0, status='failed', error=str(e))
-            print(f"❌ ETL pipeline failed: {e}")
+            print(f"[ERROR] ETL pipeline failed: {e}")
             return {'run_id': run_id, 'status': 'failed', 'error': str(e)}
 
 
@@ -430,7 +430,7 @@ class ScheduledJobs:
         """Run daily data cleanup tasks."""
         from db import cleanup_old_data, get_database_stats
         
-        print("🧹 Running daily cleanup...")
+        print("[CLEANUP] Running daily cleanup...")
         
         # Cleanup old data (90 days)
         cleanup_result = cleanup_old_data(90)
@@ -465,7 +465,7 @@ class ScheduledJobs:
         from db import DB_PATH
         
         if not os.path.exists(DB_PATH):
-            print("❌ Database file not found")
+            print("[ERROR] Database file not found")
             return None
         
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
@@ -473,7 +473,7 @@ class ScheduledJobs:
         backup_path = os.path.join(backup_dir, backup_filename)
         
         shutil.copy2(DB_PATH, backup_path)
-        print(f"✅ Database backed up to {backup_path}")
+        print(f"[OK] Database backed up to {backup_path}")
         
         return backup_path
 

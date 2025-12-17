@@ -378,7 +378,7 @@ class OpportunityAnalytics:
         """Export a report to JSON file."""
         with open(filepath, 'w') as f:
             json.dump(report, f, indent=2, default=str)
-        print(f"✅ Report exported to {filepath}")
+        print(f"[OK] Report exported to {filepath}")
 
 
 # ============================================

@@ -1,13 +1,13 @@
-# 🌍 Opportunity Connect
+# Opportunity Connect
 
-> A platform connecting refugees with job opportunities, scholarships, training programs, and resources.
+A platform connecting refugees with job opportunities, scholarships, training programs, and resources.
 
 [![CI/CD](https://github.com/yourusername/opportunity-connect/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/opportunity-connect/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)](https://www.typescriptlang.org/)
 
-## 📋 Overview
+## Overview
 
 Opportunity Connect aggregates opportunities from multiple sources and delivers personalized recommendations to refugees and newcomers. The platform includes:
 
@@ -17,29 +17,29 @@ Opportunity Connect aggregates opportunities from multiple sources and delivers 
 - **Email Notifications**: Daily/weekly opportunity digests
 - **Analytics Dashboard**: Comprehensive engagement tracking
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 opportunity-connect/
 ├── backend/                 # Python Flask API
 │   ├── app.py              # Main Flask application
 │   ├── api_v2.py           # Extended REST API
-│   ├── db.py               # Database operations (570+ lines)
-│   ├── analytics.py        # Analytics engine (500+ lines)
-│   ├── ml_classifier.py    # ML models (300+ lines)
-│   ├── scheduler.py        # Background jobs (400+ lines)
-│   ├── data_pipeline.py    # ETL pipeline (450+ lines)
-│   ├── email_templates.py  # HTML email templates (400+ lines)
-│   ├── tests/              # Test suite (600+ lines)
+│   ├── db.py               # Database operations
+│   ├── analytics.py        # Analytics engine
+│   ├── ml_classifier.py    # ML models
+│   ├── scheduler.py        # Background jobs
+│   ├── data_pipeline.py    # ETL pipeline
+│   ├── email_templates.py  # HTML email templates
+│   ├── tests/              # Test suite
 │   ├── notebooks/          # Jupyter notebooks
-│   └── sql/                # SQL scripts (300+ lines)
+│   └── sql/                # SQL scripts
 ├── src/                    # React frontend
 ├── scripts/                # Shell deployment scripts
 ├── .github/workflows/      # CI/CD pipelines
 └── docker-compose.yml      # Container orchestration
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -69,7 +69,7 @@ chmod +x scripts/*.sh
 ./scripts/deploy.sh prod
 ```
 
-## 📚 API Documentation
+## API Documentation
 
 ### Endpoints Overview
 
@@ -96,20 +96,20 @@ chmod +x scripts/*.sh
 | GET | `/api/v2/analytics/report/weekly` | Weekly report |
 | GET | `/api/v2/analytics/export` | Export data |
 
-## 🤖 Machine Learning Features
+## Machine Learning Features
 
 - **Relevance Classifier**: Determines if content is relevant for refugees
 - **Category Classifier**: Auto-categorizes into job, scholarship, training, etc.
 - **Recommendation Engine**: Personalized opportunity ranking
 
-## 📊 Analytics & Reporting
+## Analytics & Reporting
 
 - User growth tracking
 - Engagement metrics (clicks, applications)
 - Email performance
 - Source performance analysis
 
-## 🗓️ Scheduled Jobs
+## Scheduled Jobs
 
 | Job | Schedule | Description |
 |-----|----------|-------------|
@@ -118,14 +118,14 @@ chmod +x scripts/*.sh
 | Weekly Reports | Monday | Generate analytics |
 | Data Cleanup | Sunday | Remove old data |
 
-## 🧪 Testing
+## Testing
 
 ```bash
 cd backend
 pytest tests/ -v --cov=.
 ```
 
-## 🐳 Docker
+## Docker
 
 ```bash
 # Build and run
@@ -135,7 +135,7 @@ docker-compose up -d
 docker-compose logs -f backend
 ```
 
-## 📁 Database Schema
+## Database Schema
 
 - `users` - User accounts
 - `opportunities` - Scraped opportunities
@@ -143,17 +143,13 @@ docker-compose logs -f backend
 - `email_log` - Email history
 - `analytics_events` - Event tracking
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Commit changes
 4. Open a Pull Request
 
-## 📝 License
+## License
 
 MIT License - see [LICENSE](LICENSE)
-
----
-
-Made with ❤️ for refugees worldwide

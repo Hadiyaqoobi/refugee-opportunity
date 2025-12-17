@@ -29,9 +29,9 @@ def send_email(to_email, subject, body):
         with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
             smtp.login(from_email, password)
             smtp.send_message(msg)
-            print(f"✅ Email sent to {to_email}")
+            print(f"[OK] Email sent to {to_email}")
     except Exception as e:
-        print(f"❌ Email error: {e}")
+        print(f"[ERROR] Email error: {e}")
 
 # Registration API endpoint
 @app.route("/register", methods=["POST"])
@@ -59,12 +59,12 @@ def register():
 
         # Save to database
         save_user(user)
-        print("💾 User saved to SQLite")
+        print("[DB] User saved to SQLite")
 
         # Send confirmation email
         confirmation_body = f"""Hello {user['first_name']},
 
-Thank you for registering for refugee opportunity updates.
+You have successfully registered for refugee opportunity updates.
 
 We'll send you info about:
 - {', '.join(user['preferences'])}
@@ -84,7 +84,7 @@ Refugee Opportunities Team
         }), 201
 
     except Exception as e:
-        print(f"❌ Registration error: {e}")
+        print(f"[ERROR] Registration error: {e}")
         return jsonify({"message": "An error occurred during registration. Please try again."}), 500
 
 # Opportunities API endpoint
@@ -103,7 +103,7 @@ def opportunities():
         }), 200
         
     except Exception as e:
-        print(f"❌ Opportunities error: {e}")
+        print(f"[ERROR] Opportunities error: {e}")
         return jsonify({"message": "Failed to fetch opportunities"}), 500
 
 # Health check endpoint

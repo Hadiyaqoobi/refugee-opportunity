@@ -240,9 +240,9 @@ class EmailBuilder:
         if category:
             meta_items.append(f'<span class="category-badge">{html.escape(category)}</span>')
         if location:
-            meta_items.append(f'<span>📍 {html.escape(location)}</span>')
+            meta_items.append(f'<span>Location: {html.escape(location)}</span>')
         if deadline:
-            meta_items.append(f'<span>⏰ {html.escape(deadline)}</span>')
+            meta_items.append(f'<span>Deadline: {html.escape(deadline)}</span>')
         
         self.sections.append(f'''
         <div class="opportunity-card">
@@ -337,7 +337,7 @@ class EmailBuilder:
                 <a href="{html.escape(unsubscribe_url)}">Unsubscribe</a>
             </p>
             <p style="margin-top: 15px; font-size: 11px;">
-                © {datetime.now().year} Opportunity Connect. Helping refugees find opportunities.
+                © {datetime.now().year} Opportunity Connect. All rights reserved.
             </p>
         </div>
         ''')
@@ -370,12 +370,12 @@ class EmailTemplates:
         return (builder
             .set_title("Welcome to Opportunity Connect")
             .add_header(
-                "Welcome to Opportunity Connect! 🎉",
+                "Welcome to Opportunity Connect",
                 "Your journey to new opportunities starts here"
             )
             .add_greeting(user_name)
             .add_text(
-                "Thank you for joining Opportunity Connect! We're excited to help you "
+                "Welcome! We're here to help you "
                 "discover opportunities that match your interests and goals."
             )
             .add_highlight(
@@ -387,9 +387,9 @@ class EmailTemplates:
             )
             .add_divider()
             .add_text("Here's what you can expect from us:")
-            .add_text("✅ Curated opportunities matching your preferences")
-            .add_text("✅ Regular updates based on your chosen frequency")
-            .add_text("✅ Easy access to resources and support")
+            .add_text("[OK] Curated opportunities matching your preferences")
+            .add_text("[OK] Regular updates based on your chosen frequency")
+            .add_text("[OK] Easy access to resources and support")
             .add_cta_button("Browse Opportunities", "https://opportunityconnect.org/browse")
             .add_footer()
             .build()
@@ -406,7 +406,7 @@ class EmailTemplates:
         
         builder.set_title("Your Daily Opportunities")
         builder.add_header(
-            "Your Daily Opportunities 📬",
+            "Your Daily Opportunities [MAIL]",
             f"{len(opportunities)} new opportunities for you"
         )
         builder.add_greeting(user_name)
@@ -450,7 +450,7 @@ class EmailTemplates:
         return (builder
             .set_title("Your Weekly Opportunities")
             .add_header(
-                "Your Weekly Roundup 📊",
+                "Your Weekly Roundup [STATS]",
                 f"Week of {datetime.now().strftime('%B %d, %Y')}"
             )
             .add_greeting(user_name)
@@ -462,7 +462,7 @@ class EmailTemplates:
             .add_opportunities_section("Top Opportunities This Week", opportunities[:10])
             .add_divider()
             .add_highlight(
-                "💡 Pro tip: The earlier you apply, the better your chances! "
+                "Tip: The earlier you apply, the better your chances. "
                 "Many opportunities close quickly."
             )
             .add_cta_button("Browse All Opportunities", "https://opportunityconnect.org/browse")
@@ -481,13 +481,13 @@ class EmailTemplates:
         return (builder
             .set_title(f"New Opportunity: {opportunity.get('title', 'Check This Out!')}")
             .add_header(
-                "🔔 New Opportunity Alert!",
-                "We found something perfect for you"
+                "[ALERT] New Opportunity Alert!",
+                "A new opportunity matching your profile"
             )
             .add_greeting(user_name)
             .add_text(
                 "We found an opportunity that matches your interests perfectly. "
-                "Don't miss out - check it out below!"
+                "Review the details below."
             )
             .add_opportunity(
                 title=opportunity.get('title', ''),
@@ -543,11 +543,11 @@ class EmailTemplates:
         return (builder
             .set_title("Subscription Confirmed")
             .add_header(
-                "You're All Set! ✅",
+                "Subscription Confirmed",
                 "Your preferences have been saved"
             )
             .add_greeting(user_name)
-            .add_text("Great news! Your subscription preferences have been confirmed.")
+            .add_text("Your subscription preferences have been confirmed.")
             .add_stats({
                 "Frequency": frequency.title(),
                 "Categories": len(preferences),

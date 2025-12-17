@@ -110,7 +110,7 @@ class RelevanceClassifier:
     def train(self, texts: List[str], labels: List[int], save_path: str = None):
         """Train classifier on labeled data."""
         if not ML_AVAILABLE:
-            print("❌ scikit-learn required for training")
+            print("[ERROR] scikit-learn required for training")
             return
         
         processed = [TextPreprocessor.preprocess(t) for t in texts]
@@ -122,7 +122,7 @@ class RelevanceClassifier:
         self.model.fit(X_train, y_train)
         
         accuracy = accuracy_score(y_test, self.model.predict(X_test))
-        print(f"✅ Trained. Accuracy: {accuracy:.2%}")
+        print(f"[OK] Trained. Accuracy: {accuracy:.2%}")
         
         if save_path:
             self.save_model(save_path)
@@ -241,7 +241,7 @@ if __name__ == "__main__":
     print("=== Relevance Classification ===")
     for text in test_texts:
         relevant, conf = classifier.predict(text)
-        print(f"{'✅' if relevant else '❌'} [{conf:.2f}] {text[:50]}...")
+        print(f"{'[OK]' if relevant else '[ERROR]'} [{conf:.2f}] {text[:50]}...")
     
     print("\n=== Category Classification ===")
     cat_classifier = CategoryClassifier()

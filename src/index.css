@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 215 25% 27%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    /* UNHCR-inspired humanitarian blue */
+    --primary: 206 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Warm accent for CTAs */
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 206 90% 92%;
+    --accent-foreground: 206 100% 35%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 88%;
+    --input: 214 32% 91%;
+    --ring: 206 100% 45%;
+
+    --radius: 0.75rem;
+    
+    /* Custom tokens for humanitarian design */
+    --hero-gradient-from: 206 100% 45%;
+    --hero-gradient-to: 206 90% 60%;
+    --feature-bg: 206 90% 95%;
+    --shadow-soft: 206 50% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

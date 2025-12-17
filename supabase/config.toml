@@ -1,0 +1,4 @@
+project_id = "dflxpypgekmczgcezvaa"
+
+[functions.register-user]
+verify_jwt = false
